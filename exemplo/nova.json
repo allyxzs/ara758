@@ -1,0 +1,84 @@
+{
+  "nome": "loja",
+  "versao": "1.5.0",
+  "rotas": {
+    "/pedidos": {
+      "get": {
+        "descricao": "Lista pedidos paginados",
+        "parametros": [
+          {
+            "nome": "limite",
+            "tipo": "integer",
+            "obrigatorio": false
+          },
+          {
+            "nome": "cursor",
+            "tipo": "string",
+            "obrigatorio": false
+          }
+        ],
+        "resposta": {
+          "campos": {
+            "id": "integer",
+            "total": "number",
+            "moeda": "string"
+          }
+        },
+        "status": [
+          200
+        ]
+      },
+      "post": {
+        "descricao": "Cria pedido",
+        "parametros": [
+          {
+            "nome": "cliente_id",
+            "tipo": "string",
+            "obrigatorio": true
+          },
+          {
+            "nome": "idempotencia",
+            "tipo": "string",
+            "obrigatorio": true
+          }
+        ],
+        "resposta": {
+          "campos": {
+            "id": "integer",
+            "status": "string"
+          }
+        },
+        "status": [
+          201,
+          409,
+          422
+        ]
+      }
+    },
+    "/pedidos/{id}": {
+      "get": {
+        "descricao": "Detalha um pedido",
+        "depreciado": false,
+        "resposta": {
+          "campos": {
+            "id": "integer",
+            "total": "number",
+            "itens": "array"
+          }
+        },
+        "status": [
+          200,
+          404
+        ]
+      }
+    },
+    "/cupons": {
+      "get": {
+        "descricao": "Lista cupons ativos",
+        "status": [
+          200
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "nome": "loja",
+  "versao": "1.4.2",
+  "rotas": {
+    "/pedidos": {
+      "get": {
+        "descricao": "Lista pedidos",
+        "parametros": [
+          {
+            "nome": "limite",
+            "tipo": "integer",
+            "obrigatorio": false
+          }
+        ],
+        "resposta": {
+          "campos": {
+            "id": "integer",
+            "total": "number",
+            "cupom": "string"
+          }
+        },
+        "status": [
+          200
+        ]
+      },
+      "post": {
+        "descricao": "Cria pedido",
+        "parametros": [
+          {
+            "nome": "cliente_id",
+            "tipo": "integer",
+            "obrigatorio": true
+          }
+        ],
+        "resposta": {
+          "campos": {
+            "id": "integer",
+            "status": "string"
+          }
+        },
+        "status": [
+          201,
+          422
+        ]
+      }
+    },
+    "/pedidos/{id}": {
+      "get": {
+        "descricao": "Detalha um pedido",
+        "resposta": {
+          "campos": {
+            "id": "integer",
+            "total": "number"
+          }
+        },
+        "status": [
+          200,
+          404
+        ]
+      },
+      "delete": {
+        "descricao": "Cancela pedido",
+        "status": [
+          204
+        ]
+      }
+    },
+    "/relatorio-legado": {
+      "get": {
+        "descricao": "Relatório antigo",
+        "status": [
+          200
+        ]
+      }
+    }
+  }
+}
